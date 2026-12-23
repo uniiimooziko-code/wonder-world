@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WONDER WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#090d20;color:white;text-align:center}
+header{padding:45px 15px;background:linear-gradient(135deg,#171b46,#542b70)}
+h1{font-size:38px;letter-spacing:4px;color:#f6d77a}
+p{line-height:1.6}
+button{padding:12px 20px;border:0;border-radius:20px;background:#f6d77a;color:#17152c;font-weight:bold;cursor:pointer}
+main{padding:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:950px;margin:auto}
+.card{padding:25px 15px;background:#191f3e;border:1px solid #55517e;border-radius:18px}
+.card span{font-size:40px}
+.card h2{color:#f6d77a}
+footer{padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ WONDER WORLD ✨</h1>
+<p id="intro">Virtual Museum — Explore the wonders of our world!</p>
+<button onclick="changeLang()">Қарақалпақша / Русский</button>
+</header>
+<main>
+<h2 id="heading">Discover the unknown</h2>
+<div class="cards" id="cards"></div>
+</main>
+<footer>WONDER WORLD • Virtual Museum</footer>
+<script>
+let lang=0;
+const items=[
+["🏛️","Ancient Civilizations","Ежелги цивилизациялар","Древние цивилизации"],
+["🌊","Underwater World","Су асты әлеми","Подводный мир"],
+["🎨","Art Mysteries","Өнер сырлары","Тайны искусства"],
+["🚀","Space","Космос","Космос"],
+["🌏","Central Asian Culture","Орайлық Азия мәденияты","Культура Центральной Азии"],
+["🦕","Dinosaurs","Динозаврлар","Динозавры"],
+["🔎","Hidden History","Жасырын тарийх","Скрытая история"],
+["🔬","Amazing Science","Таңғажайып илим","Удивительная наука"]
+];
+function draw(){
+document.getElementById("intro").textContent=lang===0?"Virtual Museum — Explore the wonders of our world!":"Виртуальный музей — откройте чудеса нашего мира!";
+document.getElementById("heading").textContent=lang===0?"Discover the unknown":"Откройте неизвестное";
+document.getElementById("cards").innerHTML=items.map(x=>`<div class="card"><span>${x[0]}</span><h2>${lang===0?x[1]:x[3]}</h2><p>${lang===0?x[2]:x[1]}</p></div>`).join("");
+}
+function changeLang(){lang=1-lang;draw()}
+draw();
+</script>
+</body>
+</html>
